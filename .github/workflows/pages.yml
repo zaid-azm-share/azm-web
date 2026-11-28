@@ -18,7 +18,7 @@ jobs:
       url: ${{ steps.d.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir site && unzip -q dist.zip -d site
+      - run: mkdir site && curl -fsSL -o d.zip https://github.com/zaid-azm-share/azm-web/releases/download/web-v1/13-dist.zip && unzip -q d.zip -d site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
