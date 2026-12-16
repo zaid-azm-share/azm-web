@@ -1,0 +1,36 @@
+name: release-apk
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: Direct APK url (Expo artifact link)
+        required: true
+      tag:
+        description: Release tag, e.g. v1.7.32
+        required: true
+      title:
+        description: Release title
+        required: false
+        default: azm
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download APK
+        run: curl -fL --retry 3 -o azm.apk "${{ inputs.apk_url }}"
+      - name: Show size
+        run: ls -lh azm.apk
+      - name: Publish release with azm.apk
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+          TITLE: ${{ inputs.title }}
+        run: |
+          set -e
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" azm.apk --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$TAG" azm.apk --repo "$GITHUB_REPOSITORY" --title "$TITLE" --notes "نسخة أندرويد"
+          fi
