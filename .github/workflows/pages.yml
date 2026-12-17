@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: mkdir site && curl -fsSL -o d.zip https://github.com/zaid-azm-share/azm-web/releases/download/web-v1/13-dist.zip && unzip -q d.zip -d site
       - run: mkdir -p site/download && cp -r download/. site/download/
-      - run: curl -fL --retry 3 -o site/download/azm.apk "https://expo.dev/artifacts/eas/5c1NpxfweLWIKJu-BDFt7a05oqiUUDGjpalCcMl3fDE.apk"
+      - run: curl -fL --retry 3 -o site/download/azm.apk "https://expo.dev/artifacts/eas/IK_opUzfB7VSiYrS9-iilFHYBBuc_3VYj56sjLXRA5A.apk"
       - run: ls -lh site/download
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
